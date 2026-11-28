@@ -6,14 +6,14 @@ on:
   workflow_dispatch:
     inputs:
       force_publish:
-        description: "Publish live site immediately (override 2027-01-01 00:00 CET gate)"
+        description: "Publish live site immediately (override 2026-12-01 12:00 CET gate)"
         required: false
         default: false
         type: boolean
   schedule:
-    - cron: "0 23 31 12 *"
-    - cron: "0 0 1 1 *"
-    - cron: "0 6 1 1 *"
+    - cron: "0 11 1 12 *"
+    - cron: "30 11 1 12 *"
+    - cron: "0 12 1 12 *"
 
 permissions:
   contents: read
@@ -44,7 +44,7 @@ jobs:
           rm -rf _site
           mkdir -p _site
           NOW_EPOCH=$(date -u +%s)
-          GO_LIVE_EPOCH=$(date -u -d "2027-01-01T00:00:00+01:00" +%s)
+          GO_LIVE_EPOCH=$(date -u -d "2026-12-01T12:00:00+01:00" +%s)
           echo "NOW_EPOCH=$NOW_EPOCH GO_LIVE_EPOCH=$GO_LIVE_EPOCH FORCE_PUBLISH=$FORCE_PUBLISH"
           if [ "$FORCE_PUBLISH" = "true" ] || [ "$NOW_EPOCH" -ge "$GO_LIVE_EPOCH" ]; then
             echo "Publishing live site..."
